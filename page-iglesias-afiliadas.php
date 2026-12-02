@@ -165,33 +165,18 @@ $iglesias = [
             </p>
         </div>
 
-        <!-- Botones de Pestañas / Filtro de Región -->
-        <div class="flex flex-wrap justify-center items-center gap-2.5 md:gap-4 mb-12">
-            <button type="button" data-filter="all" class="region-filter-btn active px-6 py-3 rounded-full text-xs md:text-sm font-extrabold uppercase tracking-wider transition-all duration-300 bg-gradient-to-r from-primary to-yellow-500 text-dark shadow-[0_0_20px_rgba(212,175,55,0.4)]">
-                <?php echo __t('Todas las Sedes (6)', 'All Locations (6)', 'Todas as Sedes (6)'); ?>
-            </button>
-            <button type="button" data-filter="lara" class="region-filter-btn px-6 py-3 rounded-full text-xs md:text-sm font-bold uppercase tracking-wider transition-all duration-300 bg-zinc-900 border border-zinc-800 text-gray-300 hover:text-white hover:border-primary">
-                📍 <?php echo __t('Estado Lara (5)', 'Lara State (5)', 'Estado Lara (5)'); ?>
-            </button>
-            <button type="button" data-filter="portuguesa" class="region-filter-btn px-6 py-3 rounded-full text-xs md:text-sm font-bold uppercase tracking-wider transition-all duration-300 bg-zinc-900 border border-zinc-800 text-gray-300 hover:text-white hover:border-primary">
-                📍 <?php echo __t('Estado Portuguesa (1)', 'Portuguesa State (1)', 'Estado Portuguesa (1)'); ?>
-            </button>
-        </div>
-
         <!-- Contenedor del Mapa de Venezuela y Panel de Información -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-zinc-900/60 p-6 md:p-12 rounded-3xl border border-primary/30 shadow-2xl backdrop-blur-md">
-            
-            <!-- Columna Izquierda: Mapa Interactivo SVG de Venezuela (8 cols) -->
-            <div class="lg:col-span-8 relative flex items-center justify-center min-h-[380px] md:min-h-[520px]">
-                
+        <div class="coverage-map-layout grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-6 md:p-12 rounded-3xl">
+
+            <!-- Columna Izquierda: Mapa Interactivo SVG de Venezuela -->
+            <div class="lg:col-span-7 relative flex flex-col items-center justify-center min-h-[300px] md:min-h-[440px]">
                 <div id="mapa-venezuela-container" class="relative w-full max-w-4xl mx-auto">
-                    <!-- Tooltip flotante al pasar el mouse por los estados -->
                     <div id="map-hover-tooltip" class="pointer-events-none absolute hidden z-30 px-3.5 py-1.5 rounded-full bg-zinc-950/95 border border-primary/80 text-white text-xs font-bold shadow-2xl backdrop-blur -translate-x-1/2 -translate-y-12">
                         <span id="tooltip-state-name" class="text-primary font-extrabold mr-1"></span>
                         <span id="tooltip-state-desc" class="text-gray-300 font-normal"></span>
                     </div>
 
-                    <!-- MAPA GEOGRÁFICO OFICIAL DE VENEZUELA CON ESTADOS -->
+                    <!-- MAPA GEOGRÁFICO DE VENEZUELA CON ESTADOS -->
 <svg viewBox="50 120 1990 1520" class="w-full h-auto drop-shadow-2xl select-none" xmlns="http://www.w3.org/2000/svg" id="venezuela-interactive-svg">
     <defs>
         <!-- Filtro Resplandor Dorado FENAV -->
@@ -480,12 +465,21 @@ $iglesias = [
     </g>
 </svg>
                 </div>
-
+                <p class="coverage-map-legend"><span aria-hidden="true"></span><?php echo __t('Estados con congregaciones registradas', 'States with registered congregations', 'Estados com congregações registradas'); ?></p>
             </div>
 
             <!-- Columna Derecha: Panel de Resumen de Región Seleccionada (4 cols) -->
-            <div class="lg:col-span-4 bg-zinc-950 p-7 md:p-8 rounded-3xl border border-zinc-800 shadow-xl flex flex-col justify-between">
+            <div class="lg:col-span-5 coverage-map-panel flex flex-col justify-between">
                 <div>
+                    <span class="coverage-map-eyebrow"><?php echo __t('Presencia nacional FENAV', 'FENAV national presence', 'Presença nacional FENAV'); ?></span>
+                    <div class="coverage-map-filters" aria-label="<?php echo esc_attr(__t('Filtrar por estado', 'Filter by state', 'Filtrar por estado')); ?>">
+                        <button type="button" data-filter="all" aria-pressed="true" class="region-filter-btn active"><?php echo __t('Todas las sedes (6)', 'All locations (6)', 'Todas as sedes (6)'); ?></button>
+                        <button type="button" data-filter="lara" aria-pressed="false" class="region-filter-btn"><?php echo __t('Lara (5)', 'Lara (5)', 'Lara (5)'); ?></button>
+                        <button type="button" data-filter="portuguesa" aria-pressed="false" class="region-filter-btn"><?php echo __t('Portuguesa (1)', 'Portuguesa (1)', 'Portuguesa (1)'); ?></button>
+                    </div>
+                    <p class="coverage-map-instruction"><?php echo __t('Elige un estado en el mapa', 'Choose a state on the map', 'Escolha um estado no mapa'); ?></p>
+                    <p class="coverage-map-hint"><?php echo __t('Explora nuestra presencia y selecciona una región para ver sus congregaciones.', 'Explore our presence and select a region to see its congregations.', 'Explore nossa presença e selecione uma região para ver suas congregações.'); ?></p>
+                    <div class="coverage-map-summary" aria-live="polite">
                     <div class="flex items-center justify-between mb-6 pb-4 border-b border-zinc-800">
                         <span id="region-status-badge" class="px-3 py-1 rounded-full bg-primary/20 text-primary text-xs font-extrabold uppercase tracking-wider border border-primary/30">
                             <?php echo __t('Cobertura Nacional', 'National Coverage', 'Cobertura Nacional'); ?>
@@ -506,6 +500,7 @@ $iglesias = [
                             'A Federação Nacional de Avivamento conta com congregações consolidadas no ocidente venezuelano, com expansão ativa para cada estado da nossa nação.'
                         ); ?>
                     </p>
+                    </div>
 
                     <div class="space-y-3 mb-8">
                         <div class="flex items-center justify-between text-xs p-3 rounded-xl bg-zinc-900 border border-zinc-800">
@@ -1269,6 +1264,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const tooltip = document.getElementById('map-hover-tooltip');
     const tooltipStateName = document.getElementById('tooltip-state-name');
     const tooltipStateDesc = document.getElementById('tooltip-state-desc');
+    let selectedFilter = 'all';
 
     const regionData = {
         'all': {
@@ -1291,9 +1287,27 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     };
 
+    function showRegion(filter) {
+        const state = document.getElementById('state-' + filter);
+        const data = regionData[filter];
+        if (data) {
+            regionTitle.textContent = data.title;
+            regionDesc.textContent = data.desc;
+            regionBadge.textContent = data.badge;
+            churchesCount.textContent = data.count;
+        } else if (state) {
+            regionTitle.textContent = state.dataset.name;
+            regionBadge.textContent = '<?php echo esc_js(__t("Expansión Misionera", "Missionary Expansion", "Expansão Missionária")); ?>';
+            churchesCount.textContent = '0 <?php echo esc_js(__t("Sedes Activas", "Active Sites", "Sedes Ativas")); ?>';
+            regionDesc.textContent = '<?php echo esc_js(__t("Actualmente no contamos con una sede registrada en este estado.", "We do not currently have a registered church in this state.", "Atualmente não temos uma sede registrada neste estado.")); ?>';
+        }
+    }
+
     function applyFilter(filter) {
+        selectedFilter = filter;
         // Actualizar botones de pestaña
         filterBtns.forEach(btn => {
+            btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter));
             if (btn.dataset.filter === filter) {
                 btn.classList.add('active', 'bg-gradient-to-r', 'from-primary', 'to-yellow-500', 'text-dark', 'shadow-[0_0_20px_rgba(212,175,55,0.4)]');
                 btn.classList.remove('bg-zinc-900', 'border', 'border-zinc-800', 'text-gray-300');
@@ -1304,12 +1318,11 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         // Actualizar panel lateral de región
-        if (regionData[filter]) {
-            regionTitle.textContent = regionData[filter].title;
-            regionDesc.textContent = regionData[filter].desc;
-            regionBadge.textContent = regionData[filter].badge;
-            churchesCount.textContent = regionData[filter].count;
-        }
+        showRegion(filter);
+        allStatePaths.forEach(path => {
+            path.classList.toggle('is-selected', path.dataset.state === filter);
+            path.setAttribute('aria-pressed', String(path.dataset.state === filter));
+        });
 
         // Resaltar en mapa
         if (filter === 'lara') {
@@ -1365,6 +1378,25 @@ document.addEventListener('DOMContentLoaded', function () {
     // Tooltip flotante interactivo en mapa
     if (mapContainer && tooltip) {
         allStatePaths.forEach(path => {
+            path.setAttribute('tabindex', '0');
+            path.setAttribute('role', 'button');
+            path.setAttribute('aria-label', path.dataset.name + ' — ' + (path.dataset.churches || '0') + ' <?php echo esc_js(__t("sedes activas", "active sites", "sedes ativas")); ?>');
+            path.setAttribute('aria-pressed', 'false');
+            path.addEventListener('mouseenter', function () {
+                showRegion(this.dataset.state);
+            });
+            path.addEventListener('focus', function () {
+                showRegion(this.dataset.state);
+            });
+            path.addEventListener('blur', function () {
+                showRegion(selectedFilter);
+            });
+            path.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    this.click();
+                }
+            });
             path.addEventListener('mousemove', function (e) {
                 const stateName = this.dataset.name || 'Venezuela';
                 const churches = parseInt(this.dataset.churches || '0', 10);
@@ -1387,30 +1419,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
             path.addEventListener('mouseleave', function () {
                 tooltip.classList.add('hidden');
+                showRegion(selectedFilter);
             });
 
             path.addEventListener('click', function () {
-                const slug = this.dataset.state;
-                if (slug === 'lara' || slug === 'portuguesa') {
-                    applyFilter(slug);
-                } else {
-                    // Mostrar información del estado en expansión
-                    const stateName = this.dataset.name || 'Venezuela';
-                    regionTitle.textContent = `Estado ${stateName}`;
-                    regionBadge.textContent = '<?php echo esc_js(__t("Expansión Misionera", "Missionary Expansion", "Expansão Missionária")); ?>';
-                    churchesCount.textContent = '0 <?php echo esc_js(__t("Sedes Activas", "Active Sites", "Sedes Ativas")); ?>';
-                    regionDesc.textContent = `<?php echo esc_js(__t("Actualmente no contamos con una sede registrada en este estado. FENAV mantiene visión activa para incorporar nuevas congregaciones en esta región.", "We do not currently have a registered church in this state. FENAV maintains an active vision to incorporate new congregations in this region.", "Atualmente não temos uma sede registrada neste estado. A FENAV mantém uma visão ativa para incorporar novas congregações nesta região.")); ?>`;
-                    
-                    // Desactivar filtros de botones para indicar estado exploratorio
-                    filterBtns.forEach(btn => {
-                        btn.classList.remove('active', 'bg-gradient-to-r', 'from-primary', 'to-yellow-500', 'text-dark', 'shadow-[0_0_20px_rgba(212,175,55,0.4)]');
-                        btn.classList.add('bg-zinc-900', 'border', 'border-zinc-800', 'text-gray-300');
-                    });
-
-                    // Mostrar todas las tarjetas para no dejar vacío el directorio
-                    churchCards.forEach(card => card.classList.remove('hidden'));
-                    if (noResults) noResults.classList.add('hidden');
-                }
+                applyFilter(this.dataset.state);
             });
         });
 
@@ -1421,6 +1434,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Eventos en botones de filtro
     filterBtns.forEach(btn => {
+        btn.addEventListener('mouseenter', function () {
+            showRegion(this.dataset.filter);
+        });
+        btn.addEventListener('mouseleave', function () {
+            showRegion(selectedFilter);
+        });
+        btn.addEventListener('focus', function () {
+            showRegion(this.dataset.filter);
+        });
+        btn.addEventListener('blur', function () {
+            showRegion(selectedFilter);
+        });
         btn.addEventListener('click', function () {
             applyFilter(this.dataset.filter);
         });
@@ -1429,8 +1454,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Evento en input de búsqueda
     if (searchInput) {
         searchInput.addEventListener('input', function () {
-            const activeFilter = document.querySelector('.region-filter-btn.active')?.dataset.filter || 'all';
-            applyFilter(activeFilter);
+            applyFilter(selectedFilter);
         });
     }
 

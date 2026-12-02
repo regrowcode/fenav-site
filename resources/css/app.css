@@ -58,6 +58,166 @@ html {
     cursor: pointer;
 }
 
+/* Mapa de cobertura: colores cartográficos, no indicadores de presencia. */
+.coverage-map-layout {
+    background: radial-gradient(circle at 12% 8%, #3a3016 0, transparent 29%), #15120f;
+    border: 1px solid #332b20;
+    box-shadow: 0 24px 60px rgb(0 0 0 / 25%);
+}
+
+#venezuela-interactive-svg {
+    overflow: visible;
+    filter: drop-shadow(0 6px 0 #78601f) drop-shadow(0 12px 0 #463817) drop-shadow(0 20px 10px rgb(0 0 0 / 40%));
+}
+
+#venezuela-interactive-svg .state-path {
+    fill: #397b85;
+    stroke: #8db4aa;
+    stroke-width: 3;
+    filter: none;
+    transition: fill 180ms ease, stroke 180ms ease;
+}
+
+#venezuela-interactive-svg :is(#state-zulia, #state-falcon, #state-trujillo, #state-merida, #state-tachira, #state-barinas) {
+    fill: #748e50;
+    stroke: #b6cd8c;
+}
+
+#venezuela-interactive-svg :is(#state-amazonas, #state-bolivar, #state-apure) {
+    fill: #675889;
+    stroke: #a89bc4;
+}
+
+#venezuela-interactive-svg .state-path.active-state {
+    fill: #d4a82c;
+    stroke: #f4d66d;
+}
+
+#venezuela-interactive-svg .state-path:hover,
+#venezuela-interactive-svg .state-path:focus,
+#venezuela-interactive-svg .state-path.is-selected {
+    fill: #edc653;
+    stroke: #fff1b3;
+    stroke-width: 5;
+    outline: none;
+}
+
+#venezuela-interactive-svg .map-pin-item > circle:first-child,
+#venezuela-interactive-svg .map-pin-item > circle:nth-child(2),
+#venezuela-interactive-svg .map-pin-item > g {
+    display: none;
+}
+
+#venezuela-interactive-svg .map-pin-item > circle:nth-child(3) {
+    fill: #fff8e5;
+    stroke: #2b2110;
+    stroke-width: 4;
+}
+
+#venezuela-interactive-svg .map-pin-item > circle:nth-child(4) {
+    fill: #d4a82c;
+}
+
+.coverage-map-legend {
+    align-self: flex-start;
+    margin-top: 1.5rem;
+    color: #c0b8aa;
+    font-size: .75rem;
+}
+
+.coverage-map-legend span {
+    display: inline-block;
+    width: .7rem;
+    height: .7rem;
+    margin-right: .45rem;
+    border: 1px solid #f4d66d;
+    border-radius: 50%;
+    background: #d4a82c;
+}
+
+.coverage-map-eyebrow {
+    display: block;
+    margin-bottom: 1rem;
+    color: #d4af37;
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.coverage-map-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: 1.75rem;
+}
+
+.coverage-map-filters .region-filter-btn {
+    padding: .55rem .85rem;
+    border: 1px solid #524a3b;
+    border-radius: 999px;
+    background: transparent;
+    background-image: none;
+    color: #ddd4c4;
+    font-size: .75rem;
+    font-weight: 700;
+    box-shadow: none;
+    transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+.coverage-map-filters .region-filter-btn::before {
+    content: '';
+    display: inline-block;
+    width: .55rem;
+    height: .55rem;
+    margin-right: .45rem;
+    border-radius: 50%;
+    background: #d4af37;
+}
+
+.coverage-map-filters .region-filter-btn:hover,
+.coverage-map-filters .region-filter-btn:focus-visible,
+.coverage-map-filters .region-filter-btn.active {
+    border-color: #d4af37;
+    background: #332b18;
+    color: #fff;
+}
+
+.coverage-map-instruction {
+    margin-bottom: .5rem;
+    color: white;
+    font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.coverage-map-hint {
+    margin-bottom: 1.5rem;
+    color: #c0b8aa;
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+.coverage-map-summary {
+    margin-bottom: 1.25rem;
+    padding: 1rem;
+    border: 1px solid #403826;
+    border-left: 3px solid #d4af37;
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 3%);
+}
+
+.coverage-map-summary p {
+    margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #venezuela-interactive-svg .state-path,
+    .coverage-map-filters .region-filter-btn {
+        transition: none;
+    }
+}
+
 .pagination a, .pagination span {
     @apply px-4 py-2 mx-1 bg-white border border-gray-300 rounded text-dark hover:bg-primary transition-colors;
 }
