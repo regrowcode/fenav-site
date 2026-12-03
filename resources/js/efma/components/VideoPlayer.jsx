@@ -112,19 +112,18 @@ export default function VideoPlayer({ lesson }) {
                         {provider === 'bunny'
                             ? 'Bunny Stream Adaptativo'
                             : provider === 'vimeo'
-                            ? 'Vimeo HD'
-                            : 'Video Clase EFMA'}
+                                ? 'Vimeo HD'
+                                : 'Video Clase EFMA'}
                     </span>
                 </div>
 
                 <button
                     type="button"
                     onClick={() => setLowBandwidthMode((v) => !v)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${
-                        lowBandwidthMode
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${lowBandwidthMode
                             ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                             : 'bg-zinc-900 text-zinc-300 border-zinc-800 hover:border-primary/40 hover:text-primary'
-                    }`}
+                        }`}
                 >
                     <WifiOff className="w-3.5 h-3.5" />
                     <span>
@@ -136,7 +135,7 @@ export default function VideoPlayer({ lesson }) {
             </div>
 
             {/* Contenedor de Video o Modo Ligero */}
-            <div className="aspect-video w-full rounded-2xl overflow-hidden bg-black border border-zinc-800 shadow-2xl">
+            <div className="efma-keep-dark aspect-video w-full rounded-2xl overflow-hidden bg-black border border-zinc-800 shadow-2xl">
                 {lowBandwidthMode ? (
                     <div className="w-full h-full flex flex-col items-center justify-center p-6 md:p-10 text-center bg-gradient-to-br from-zinc-950 via-zinc-900 to-black">
                         <div className="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4">

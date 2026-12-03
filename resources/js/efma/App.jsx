@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { fetchCatalog } from './lib/api';
 import { FALLBACK_SCHOOLS, FALLBACK_COURSES } from './lib/curriculumFallback';
-import EfmaNavbar from './components/EfmaNavbar';
+import CampusLayout from './components/CampusLayout';
 import ProtectedRoute from './components/ProtectedRoute';
 import CatalogPage from './pages/CatalogPage';
 import CourseDetailPage from './pages/CourseDetailPage';
@@ -13,6 +14,9 @@ import AuthPage from './pages/AuthPage';
 import ApplicationPage from './pages/ApplicationPage';
 import MentorAdminPage from './pages/MentorAdminPage';
 import CertificateVerifyPage from './pages/CertificateVerifyPage';
+import ChurchPortalPage from './pages/ChurchPortalPage';
+import PracticalWorkPage from './pages/PracticalWorkPage';
+import ContributionsPage from './pages/ContributionsPage';
 
 export default function App() {
     const [schools, setSchools] = useState(FALLBACK_SCHOOLS);
@@ -33,50 +37,74 @@ export default function App() {
     }, [loadCatalog]);
 
     return (
-        <AuthProvider>
-            <div className="min-h-[85vh] bg-dark text-white">
-                <EfmaNavbar />
+        <ThemeProvider>
+            <AuthProvider>
+                <CampusLayout>
+                    <Routes>
+                        <Route path="/" element={<CatalogPage schools={schools} courses={courses} />} />
+                        <Route
+                            path="/curso/:courseSlug"
+                            element={<CourseDetailPage schools={schools} courses={courses} />}
+                        />
+                        <Route
+                            path="/aula/:courseSlug/:lessonSlug"
+                            element={<ClassroomPage schools={schools} courses={courses} />}
+                        />
+                        <Route path="/login" element={<AuthPage mode="login" />} />
+                        <Route path="/registro" element={<AuthPage mode="register" />} />
+                        <Route path="/postulacion" element={<ApplicationPage schools={schools} />} />
+                        <Route path="/certificados" element={<CertificateVerifyPage />} />
+                        <Route path="/certificados/:code" element={<CertificateVerifyPage />} />
 
-                <Routes>
-                    <Route path="/" element={<CatalogPage schools={schools} courses={courses} />} />
-                    <Route
-                        path="/curso/:courseSlug"
-                        element={<CourseDetailPage schools={schools} courses={courses} />}
-                    />
-                    <Route
-                        path="/aula/:courseSlug/:lessonSlug"
-                        element={<ClassroomPage schools={schools} courses={courses} />}
-                    />
-                    <Route path="/login" element={<AuthPage mode="login" />} />
-                    <Route path="/registro" element={<AuthPage mode="register" />} />
-                    <Route path="/postulacion" element={<ApplicationPage schools={schools} />} />
-                    <Route path="/certificados" element={<CertificateVerifyPage />} />
-                    <Route path="/certificados/:code" element={<CertificateVerifyPage />} />
+                        <Route
+                            path="/mi-aprendizaje"
+                            element={
+                                <ProtectedRoute>
+                                    <DashboardPage schools={schools} courses={courses} />
+                                </ProtectedRoute>
+                            }
+                        />
+                        <Route
+                            path="/iglesia"
+                            element={
+                                <ProtectedRoute>
+                                    <ChurchPortalPage />
+                                </ProtectedRoute>
+                            }
+                        />
+                        <Route
+                            path="/practicas"
+                            element={
+                                <ProtectedRoute>
+                                    <PracticalWorkPage courses={courses} />
+                                </ProtectedRoute>
+                            }
+                        />
+                        <Route
+                            path="/aportes"
+                            element={
+                                <ProtectedRoute>
+                                    <ContributionsPage />
+                                </ProtectedRoute>
+                            }
+                        />
+                        <Route
+                            path="/admin"
+                            element={
+                                <ProtectedRoute requireStaff>
+                                    <MentorAdminPage
+                                        schools={schools}
+                                        courses={courses}
+                                        onCatalogUpdated={loadCatalog}
+                                    />
+                                </ProtectedRoute>
+                            }
+                        />
 
-                    <Route
-                        path="/mi-aprendizaje"
-                        element={
-                            <ProtectedRoute>
-                                <DashboardPage schools={schools} courses={courses} />
-                            </ProtectedRoute>
-                        }
-                    />
-                    <Route
-                        path="/admin"
-                        element={
-                            <ProtectedRoute requireStaff>
-                                <MentorAdminPage
-                                    schools={schools}
-                                    courses={courses}
-                                    onCatalogUpdated={loadCatalog}
-                                />
-                            </ProtectedRoute>
-                        }
-                    />
-
-                    <Route path="*" element={<Navigate to="/" replace />} />
-                </Routes>
-            </div>
-        </AuthProvider>
+                        <Route path="*" element={<Navigate to="/" replace />} />
+                    </Routes>
+                </CampusLayout>
+            </AuthProvider>
+        </ThemeProvider>
     );
 }

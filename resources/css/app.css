@@ -226,3 +226,115 @@ html {
 .pagination .current {
     @apply bg-primary font-bold text-dark;
 }
+
+/* Estilos de impresión limpios para Diploma Oficial EFMA */
+@media print {
+    header,
+    footer,
+    .efma-no-print {
+        display: none !important;
+    }
+
+    body {
+        background: #0A0A0A !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    #efma-printable-certificate {
+        box-shadow: none !important;
+        margin: 0 auto !important;
+        page-break-inside: avoid;
+    }
+}
+
+/* ============================================================================
+   EFMA PREMIUM THEME ENGINE — MODO CLARO ("Marfil & Oro") Y MODO OSCURO
+   Garantiza contraste AAA en todas las pantallas sin afectar bloques .efma-keep-dark
+   ============================================================================ */
+#efma-app-shell[data-efma-theme='light'] {
+    color-scheme: light;
+}
+
+#efma-app-shell[data-efma-theme='dark'] {
+    color-scheme: dark;
+}
+
+/* Superficies en Modo Claro (excepto bloques marcados con .efma-keep-dark) */
+#efma-app-shell[data-efma-theme='light'] :is(.bg-dark, .bg-zinc-950, .bg-zinc-950\/80, .bg-zinc-950\/95):not(.efma-keep-dark):not(.efma-keep-dark *) {
+    background-color: #ffffff !important;
+    box-shadow: 0 10px 30px -14px rgba(24, 24, 27, 0.08);
+}
+
+#efma-app-shell[data-efma-theme='light'] :is(.bg-zinc-900, .bg-zinc-900\/90, .bg-zinc-900\/80, .bg-zinc-900\/70, .bg-zinc-900\/60, .bg-zinc-900\/50):not(.efma-keep-dark):not(.efma-keep-dark *) {
+    background-color: #f4f1ea !important;
+}
+
+#efma-app-shell[data-efma-theme='light'] .bg-gradient-to-br.from-zinc-950:not(.efma-keep-dark):not(.efma-keep-dark *),
+#efma-app-shell[data-efma-theme='light'] .bg-gradient-to-br.from-zinc-900:not(.efma-keep-dark):not(.efma-keep-dark *),
+#efma-app-shell[data-efma-theme='light'] .bg-gradient-to-r.from-zinc-950:not(.efma-keep-dark):not(.efma-keep-dark *) {
+    background-image: linear-gradient(135deg, #ffffff 0%, #faf6ec 100%) !important;
+}
+
+#efma-app-shell[data-efma-theme='light'] :is(.border-zinc-800, .border-zinc-800\/90, .border-zinc-800\/80, .border-zinc-700):not(.efma-keep-dark):not(.efma-keep-dark *) {
+    border-color: #e6e1d6 !important;
+}
+
+#efma-app-shell[data-efma-theme='light'] :is(.divide-zinc-800\/70 > * + *):not(.efma-keep-dark):not(.efma-keep-dark *) {
+    border-color: #ece8de !important;
+}
+
+/* Tipografía de alto contraste en Modo Claro */
+#efma-app-shell[data-efma-theme='light'] .text-white:not(.efma-keep-dark):not(.efma-keep-dark *) {
+    color: #141416 !important;
+}
+
+#efma-app-shell[data-efma-theme='light'] :is(.text-zinc-200, .text-zinc-300):not(.efma-keep-dark):not(.efma-keep-dark *) {
+    color: #3f3f46 !important;
+}
+
+#efma-app-shell[data-efma-theme='light'] :is(.text-zinc-400, .text-zinc-500):not(.efma-keep-dark):not(.efma-keep-dark *) {
+    color: #63636e !important;
+}
+
+/* Dorado accesible (contraste AAA sobre marfil/blanco) */
+#efma-app-shell[data-efma-theme='light'] .text-primary:not(.efma-keep-dark):not(.efma-keep-dark *) {
+    color: #9e7710 !important;
+}
+
+#efma-app-shell[data-efma-theme='light'] .text-emerald-300:not(.efma-keep-dark):not(.efma-keep-dark *) {
+    color: #047857 !important;
+}
+
+#efma-app-shell[data-efma-theme='light'] .text-amber-300:not(.efma-keep-dark):not(.efma-keep-dark *) {
+    color: #b45309 !important;
+}
+
+#efma-app-shell[data-efma-theme='light'] .text-violet-300:not(.efma-keep-dark):not(.efma-keep-dark *) {
+    color: #6d28d9 !important;
+}
+
+#efma-app-shell[data-efma-theme='light'] .text-rose-200:not(.efma-keep-dark):not(.efma-keep-dark *),
+#efma-app-shell[data-efma-theme='light'] .text-rose-300:not(.efma-keep-dark):not(.efma-keep-dark *) {
+    color: #be123c !important;
+}
+
+#efma-app-shell[data-efma-theme='light'] .text-sky-300:not(.efma-keep-dark):not(.efma-keep-dark *) {
+    color: #0369a1 !important;
+}
+
+#efma-app-shell[data-efma-theme='light'] :is(input, select, textarea):not(.efma-keep-dark):not(.efma-keep-dark *) {
+    background-color: #ffffff !important;
+    color: #141416 !important;
+    border-color: #dfd9cc !important;
+}
+
+#efma-app-shell[data-efma-theme='light'] :is(input, select, textarea):focus:not(.efma-keep-dark):not(.efma-keep-dark *) {
+    border-color: #c49a24 !important;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+}
+
+#efma-app-shell[data-efma-theme='light'] code:not(.efma-keep-dark):not(.efma-keep-dark *) {
+    background-color: #f4f1ea !important;
+    color: #8c6709 !important;
+}

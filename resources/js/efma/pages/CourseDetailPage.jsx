@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { enrollOpenSchool } from '../lib/api';
+import { getSchoolTheme, pluralize } from '../lib/schoolThemes';
 
 export default function CourseDetailPage({ schools, courses }) {
     const { courseSlug } = useParams();
@@ -32,6 +33,8 @@ export default function CourseDetailPage({ schools, courses }) {
     }
 
     const school = schools.find((s) => s.id === course.school_id);
+    const sTheme = getSchoolTheme(school?.slug);
+    const SchoolIcon = sTheme.icon;
     const lessons = course.lessons || [];
     const unlocked = hasSchoolAccess(school);
     const completedCount = lessons.filter((l) => progressMap[l.id]?.completed).length;
@@ -57,9 +60,10 @@ export default function CourseDetailPage({ schools, courses }) {
 
     return (
         <div className="pb-24">
-            {/* Cabecera del Curso */}
-            <section className="bg-zinc-950 border-b border-primary/25 py-12 md:py-16 px-4 md:px-6">
-                <div className="container mx-auto max-w-6xl">
+            {/* Cabecera del Curso con Portada de Escuela */}
+            <section className={`efma-keep-dark relative overflow-hidden bg-gradient-to-br ${sTheme.coverGradient} border-b border-primary/30 py-12 md:py-16 px-4 md:px-6`}>
+                <div className={`absolute -top-24 right-10 w-80 h-80 rounded-full blur-[110px] ${sTheme.accentGlow} pointer-events-none`} />
+                <div className="container mx-auto max-w-6xl relative z-10">
                     <Link
                         to="/"
                         className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-primary mb-6 no-underline"
@@ -72,7 +76,8 @@ export default function CourseDetailPage({ schools, courses }) {
                         <div className="lg:col-span-8 space-y-4">
                             <div className="flex flex-wrap items-center gap-2">
                                 {school && (
-                                    <span className="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-primary/15 text-primary border border-primary/30">
+                                    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${sTheme.iconBg}`}>
+                                        <SchoolIcon className="w-3.5 h-3.5" />
                                         {school.title}
                                     </span>
                                 )}
@@ -100,7 +105,7 @@ export default function CourseDetailPage({ schools, courses }) {
                             <div className="flex flex-wrap items-center gap-5 pt-2 text-xs text-zinc-400">
                                 <span className="inline-flex items-center gap-1.5">
                                     <BookOpen className="w-4 h-4 text-primary" />
-                                    {lessons.length} sesiones prácticas
+                                    {pluralize(lessons.length, 'sesión práctica', 'sesiones prácticas')}
                                 </span>
                                 <span className="inline-flex items-center gap-1.5">
                                     <Clock className="w-4 h-4 text-primary" />
@@ -190,13 +195,12 @@ export default function CourseDetailPage({ schools, courses }) {
                                 >
                                     <div className="flex items-start gap-4">
                                         <div
-                                            className={`w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-xs shrink-0 ${
-                                                done
+                                            className={`w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-xs shrink-0 ${done
                                                     ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                                                     : canOpen
-                                                    ? 'bg-primary/15 text-primary border border-primary/30'
-                                                    : 'bg-zinc-900 text-zinc-500 border border-zinc-800'
-                                            }`}
+                                                        ? 'bg-primary/15 text-primary border border-primary/30'
+                                                        : 'bg-zinc-900 text-zinc-500 border border-zinc-800'
+                                                }`}
                                         >
                                             {done ? (
                                                 <CheckCircle2 className="w-5 h-5" />

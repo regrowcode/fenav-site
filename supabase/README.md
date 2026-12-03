@@ -19,7 +19,8 @@ VITE_SUPABASE_ANON_KEY=tu-clave-anon-publica
 ## 3. Ejecutar el esquema SQL y el pensum oficial
 En el **SQL Editor** de Supabase:
 1. Abre y ejecuta el contenido completo de `supabase/migrations/001_efma_schema.sql`.
-2. Abre y ejecuta el contenido completo de `supabase/seed.sql` (esto carga automáticamente las 4 Escuelas, todos los módulos de la Escuela Apostólica, Escuela Profética, Fundamentos y Protocolos de Alineación, además de las iglesias FENAV iniciales).
+2. Abre y ejecuta el contenido completo de `supabase/migrations/002_efma_fase2.sql` (Portal de Iglesias, Prácticas/Portafolio, Aportes y Certificados).
+3. Abre y ejecuta el contenido completo de `supabase/seed.sql` (esto carga automáticamente las 4 Escuelas, todos los módulos de la Escuela Apostólica, Escuela Profética, Fundamentos y Protocolos de Alineación, además de las iglesias FENAV iniciales).
 
 ## 4. Configurar URL de redirección (Correos de confirmación)
 En el panel de Supabase ve a **Authentication → URL Configuration**:

@@ -13,16 +13,18 @@ import {
     Church,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { fetchUserApplications } from '../lib/api';
+import { fetchUserApplications, fetchUserCertificates } from '../lib/api';
 import { APPLICATION_STATUS_META } from '../lib/i18n';
 
 export default function DashboardPage({ schools, courses }) {
     const { user, profile, progressMap, hasSchoolAccess, isStaff } = useAuth();
     const [applications, setApplications] = useState([]);
+    const [certificates, setCertificates] = useState([]);
 
     useEffect(() => {
         if (!user) return;
         fetchUserApplications(user.id).then(setApplications);
+        fetchUserCertificates(user.id).then(setCertificates);
     }, [user]);
 
     const stats = useMemo(() => {
@@ -283,25 +285,90 @@ export default function DashboardPage({ schools, courses }) {
                 )}
             </div>
 
-            {/* Banner Certificados */}
-            <div className="bg-zinc-950 border border-zinc-800 rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-primary/15 text-primary flex items-center justify-center shrink-0">
-                        <Award className="w-6 h-6" />
-                    </div>
+            {/* Accesos Rápidos Fase 2 */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <Link
+                    to="/iglesia"
+                    className="bg-zinc-950 border border-zinc-800/90 hover:border-primary/50 rounded-2xl p-5 flex items-center justify-between gap-3 transition-all no-underline group"
+                >
                     <div>
-                        <h3 className="text-base font-extrabold text-white">Certificación por Niveles EFMA</h3>
-                        <p className="text-xs text-zinc-400">
-                            Al aprobar tus módulos y evaluación de mentoría recibirás tu certificado verificable por código oficial FENAV.
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-primary">Equipos Ministeriales</p>
+                        <p className="text-sm font-extrabold text-white mt-0.5 group-hover:text-primary transition-colors">
+                            Mi Iglesia y Código de Equipo
                         </p>
                     </div>
-                </div>
-                <Link
-                    to="/certificados"
-                    className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-zinc-700 hover:border-primary text-xs font-bold text-zinc-200 hover:text-primary no-underline shrink-0"
-                >
-                    Verificar Certificado
+                    <ArrowRight className="w-4 h-4 text-primary shrink-0" />
                 </Link>
+                <Link
+                    to="/practicas"
+                    className="bg-zinc-950 border border-zinc-800/90 hover:border-primary/50 rounded-2xl p-5 flex items-center justify-between gap-3 transition-all no-underline group"
+                >
+                    <div>
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-primary">Mentoría Vivencial</p>
+                        <p className="text-sm font-extrabold text-white mt-0.5 group-hover:text-primary transition-colors">
+                            Proyectos y Portafolio Profético
+                        </p>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-primary shrink-0" />
+                </Link>
+                <Link
+                    to="/aportes"
+                    className="bg-zinc-950 border border-zinc-800/90 hover:border-primary/50 rounded-2xl p-5 flex items-center justify-between gap-3 transition-all no-underline group"
+                >
+                    <div>
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-primary">Sostenibilidad</p>
+                        <p className="text-sm font-extrabold text-white mt-0.5 group-hover:text-primary transition-colors">
+                            Aportes, Pago Móvil y Becas
+                        </p>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-primary shrink-0" />
+                </Link>
+            </div>
+
+            {/* Mis Certificados Obtenidos */}
+            <div className="bg-zinc-950 border border-zinc-800 rounded-3xl p-6 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 rounded-2xl bg-primary/15 text-primary flex items-center justify-center shrink-0">
+                            <Award className="w-6 h-6" />
+                        </div>
+                        <div>
+                            <h3 className="text-base font-extrabold text-white">
+                                Mis Certificados Oficiales ({certificates.length})
+                            </h3>
+                            <p className="text-xs text-zinc-400">
+                                Diplomas acreditados por FENAV con código QR verificable y formato listo para imprimir en PDF.
+                            </p>
+                        </div>
+                    </div>
+                    <Link
+                        to="/certificados"
+                        className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-zinc-700 hover:border-primary text-xs font-bold text-zinc-200 hover:text-primary no-underline shrink-0"
+                    >
+                        Verificar Código
+                    </Link>
+                </div>
+
+                {certificates.length > 0 && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+                        {certificates.map((cert) => (
+                            <Link
+                                key={cert.id}
+                                to={`/certificados/${cert.verification_code}`}
+                                className="p-4 rounded-2xl bg-zinc-900/80 border border-primary/30 hover:border-primary flex items-center justify-between gap-3 no-underline transition-all"
+                            >
+                                <div>
+                                    <p className="text-sm font-extrabold text-white">{cert.title}</p>
+                                    <p className="text-xs text-primary">{cert.certification_level}</p>
+                                    <p className="text-[10px] font-mono text-zinc-400 mt-1">{cert.verification_code}</p>
+                                </div>
+                                <span className="px-3 py-1.5 rounded-xl bg-primary text-dark font-extrabold text-[11px] shrink-0">
+                                    Ver PDF/QR
+                                </span>
+                            </Link>
+                        ))}
+                    </div>
+                )}
             </div>
         </div>
     );

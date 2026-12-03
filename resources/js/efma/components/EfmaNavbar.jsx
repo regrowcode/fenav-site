@@ -9,6 +9,9 @@ import {
     LogOut,
     LogIn,
     Sparkles,
+    Church,
+    ClipboardCheck,
+    HeartHandshake,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { t } from '../lib/i18n';
@@ -30,7 +33,7 @@ export default function EfmaNavbar() {
         }`;
 
     return (
-        <div className="bg-zinc-950/95 border-b border-primary/25 sticky top-[76px] md:top-[84px] z-40 backdrop-blur-md">
+        <div className="efma-no-print bg-zinc-950/95 border-b border-primary/25 sticky top-[76px] md:top-[84px] z-40 backdrop-blur-md">
             {!isSupabaseConfigured && (
                 <div className="bg-amber-500/10 border-b border-amber-500/20 px-4 py-1.5 text-center text-[11px] text-amber-200 flex flex-wrap items-center justify-center gap-2">
                     <Sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
@@ -74,6 +77,21 @@ export default function EfmaNavbar() {
                         <span>{t('Mi Aprendizaje', 'My Learning', 'Meu Aprendizado')}</span>
                     </NavLink>
 
+                    <NavLink to="/iglesia" className={navLinkClass}>
+                        <Church className="w-3.5 h-3.5" />
+                        <span>{t('Mi Iglesia', 'My Church', 'Minha Igreja')}</span>
+                    </NavLink>
+
+                    <NavLink to="/practicas" className={navLinkClass}>
+                        <ClipboardCheck className="w-3.5 h-3.5" />
+                        <span>{t('Prácticas', 'Projects', 'Práticas')}</span>
+                    </NavLink>
+
+                    <NavLink to="/aportes" className={navLinkClass}>
+                        <HeartHandshake className="w-3.5 h-3.5" />
+                        <span>{t('Aportes', 'Giving', 'Aportes')}</span>
+                    </NavLink>
+
                     <NavLink to="/postulacion" className={navLinkClass}>
                         <FileCheck2 className="w-3.5 h-3.5" />
                         <span>{t('Postulación', 'Apply', 'Inscrição')}</span>
@@ -81,7 +99,7 @@ export default function EfmaNavbar() {
 
                     <NavLink to="/certificados" className={navLinkClass}>
                         <Award className="w-3.5 h-3.5" />
-                        <span className="hidden lg:inline">{t('Certificados', 'Certificates', 'Certificados')}</span>
+                        <span className="hidden xl:inline">{t('Certificados', 'Certificates', 'Certificados')}</span>
                     </NavLink>
 
                     {isStaff && (

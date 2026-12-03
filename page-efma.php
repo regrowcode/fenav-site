@@ -6,7 +6,7 @@
 get_header();
 ?>
 
-<section id="efma-wrapper" class="bg-dark text-white min-h-[85vh] relative">
+<section id="efma-wrapper" class="min-h-[85vh] relative">
     <div id="efma-root" class="min-h-[85vh]">
         <!-- Estado de carga inicial mientras se hidrata el bundle React -->
         <div class="min-h-[75vh] flex flex-col items-center justify-center px-6 text-center">

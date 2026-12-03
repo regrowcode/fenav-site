@@ -167,7 +167,7 @@ export default function ClassroomPage({ schools, courses }) {
                     {canViewLesson ? (
                         <VideoPlayer lesson={lesson} />
                     ) : (
-                        <div className="aspect-video rounded-2xl bg-zinc-950 border border-primary/35 flex flex-col items-center justify-center p-8 text-center">
+                        <div className="efma-keep-dark aspect-video rounded-2xl bg-zinc-950 border border-primary/35 flex flex-col items-center justify-center p-8 text-center">
                             <div className="w-14 h-14 rounded-2xl bg-primary/15 text-primary flex items-center justify-center mb-4">
                                 <Lock className="w-7 h-7" />
                             </div>
@@ -204,11 +204,10 @@ export default function ClassroomPage({ schools, courses }) {
                                     type="button"
                                     disabled={toggling}
                                     onClick={() => handleToggleComplete(false)}
-                                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                                        isCompleted
+                                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${isCompleted
                                             ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                                             : 'bg-zinc-900 text-zinc-200 border-zinc-700 hover:border-primary hover:text-primary'
-                                    }`}
+                                        }`}
                                 >
                                     <CheckCircle2 className="w-4 h-4" />
                                     {isCompleted ? 'Completada' : 'Marcar completada'}
@@ -242,11 +241,10 @@ export default function ClassroomPage({ schools, courses }) {
                                     key={tab.id}
                                     type="button"
                                     onClick={() => setActiveTab(tab.id)}
-                                    className={`inline-flex items-center gap-2 px-5 py-3.5 text-xs font-bold uppercase tracking-wider border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
-                                        activeTab === tab.id
+                                    className={`inline-flex items-center gap-2 px-5 py-3.5 text-xs font-bold uppercase tracking-wider border-b-2 transition-colors whitespace-nowrap cursor-pointer ${activeTab === tab.id
                                             ? 'border-primary text-primary bg-zinc-900/60'
                                             : 'border-transparent text-zinc-400 hover:text-white'
-                                    }`}
+                                        }`}
                                 >
                                     <tab.icon className="w-4 h-4" />
                                     <span>{tab.label}</span>
@@ -448,11 +446,10 @@ export default function ClassroomPage({ schools, courses }) {
                                 <Link
                                     key={item.id}
                                     to={`/aula/${course.slug}/${item.slug}`}
-                                    className={`flex items-start gap-3 p-3 rounded-xl border transition-all no-underline ${
-                                        active
+                                    className={`flex items-start gap-3 p-3 rounded-xl border transition-all no-underline ${active
                                             ? 'bg-primary/15 border-primary/50 text-white'
                                             : 'bg-zinc-900/50 border-transparent hover:border-zinc-700 text-zinc-300'
-                                    }`}
+                                        }`}
                                 >
                                     <div className="mt-0.5 shrink-0">
                                         {done ? (
