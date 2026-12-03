@@ -214,8 +214,8 @@ get_header(); ?>
                 </div>
             </div>
 
-            <!-- Tarjeta 3: Educación -->
-            <div class="flex flex-col bg-zinc-950 border border-primary/30 rounded-3xl overflow-hidden shadow-xl hover:-translate-y-1.5 transition-all duration-300 group">
+            <!-- Tarjeta 3: Educación / EFMA -->
+            <a href="<?php echo esc_url(home_url('/efma')); ?>" class="flex flex-col bg-zinc-950 border border-primary/40 hover:border-primary rounded-3xl overflow-hidden shadow-xl hover:-translate-y-1.5 transition-all duration-300 group no-underline">
                 <div class="p-8 text-center flex-grow flex flex-col items-center justify-center">
                     <div class="w-16 h-16 rounded-2xl bg-primary/20 text-primary flex items-center justify-center mb-6 transform group-hover:scale-110 transition-transform duration-300">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -223,22 +223,22 @@ get_header(); ?>
                         </svg>
                     </div>
                     <h3 class="font-bold text-xl text-white uppercase tracking-wide mb-3">
-                        <?php echo __t('Educación', 'Education', 'Educação'); ?>
+                        <?php echo __t('Academia EFMA', 'EFMA Academy', 'Academia EFMA'); ?>
                     </h3>
                     <p class="text-gray-300 text-sm leading-relaxed">
                         <?php echo __t(
-                            'Capacitación teológica y liderazgo ministerial con altos estándares éticos y pedagógicos.',
-                            'Theological training and ministerial leadership with high ethical and pedagogical standards.',
-                            'Capacitação teológica e liderança ministerial com altos padrões éticos e pedagógicos.'
+                            'Formación ministerial online (Apostólica, Profética y Liderazgo) para iglesias de Venezuela y Latinoamérica.',
+                            'Online ministerial training (Apostolic, Prophetic & Leadership) for churches across Venezuela and Latin America.',
+                            'Formação ministerial online (Apostólica, Profética e Liderança) para igrejas da Venezuela e América Latina.'
                         ); ?>
                     </p>
                 </div>
                 <div class="bg-black p-4 text-center border-t border-primary/30">
-                    <p class="text-gray-400 text-xs">
-                        <?php echo __t('Formación ministerial continua y rigurosa.', 'Continuous and rigorous ministerial education.', 'Formação ministerial contínua e rigorosa.'); ?>
+                    <p class="text-primary text-xs font-bold uppercase tracking-wider">
+                        <?php echo __t('Explorar cursos online →', 'Explore online courses →', 'Explorar cursos online →'); ?>
                     </p>
                 </div>
-            </div>
+            </a>
 
             <!-- Tarjeta 4: Ayuda Social -->
             <div class="flex flex-col bg-zinc-950 border border-primary/30 rounded-3xl overflow-hidden shadow-xl hover:-translate-y-1.5 transition-all duration-300 group">

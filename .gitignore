@@ -6,3 +6,6 @@
 /.nova
 /.vscode
 /.zed
+.env
+.env.local
+.env.*.local

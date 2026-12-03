@@ -52,6 +52,12 @@
                     ?>
                 </nav>
 
+                <!-- Botón Destacado Academia EFMA -->
+                <a href="<?php echo esc_url(home_url('/efma')); ?>" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-primary via-yellow-500 to-primary text-dark font-extrabold uppercase text-[11px] tracking-wider shadow-[0_0_18px_rgba(212,175,55,0.3)] hover:scale-105 transition-all no-underline shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full bg-dark"></span>
+                    <?php echo __t('Academia EFMA', 'EFMA Academy', 'Academia EFMA'); ?>
+                </a>
+
                 <!-- Selector de Idioma (ES, EN, PT) -->
                 <?php if (function_exists('fenav_language_switcher')) {
                     fenav_language_switcher(false);
@@ -103,6 +109,11 @@
             <?php if (function_exists('fenav_language_switcher')) {
                 fenav_language_switcher(true);
             } ?>
+            <div class="pt-4 mt-4 border-t border-zinc-800">
+                <a href="<?php echo esc_url(home_url('/efma')); ?>" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-primary via-yellow-500 to-primary text-dark font-extrabold uppercase text-xs tracking-wider no-underline">
+                    <?php echo __t('Entrar a Academia EFMA', 'Enter EFMA Academy', 'Entrar na Academia EFMA'); ?> &rarr;
+                </a>
+            </div>
         </div>
     </header>
 

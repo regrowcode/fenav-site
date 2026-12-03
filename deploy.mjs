@@ -12,6 +12,7 @@ const filesToUpload = [
     'footer.php',
     'home.php',
     'page-departamentos.php',
+    'page-efma.php',
     'page-iglesias-afiliadas.php',
     'page-nosotros.php',
     '404.php',

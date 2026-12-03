@@ -56,6 +56,7 @@
                                 <li><a href="' . esc_url(home_url('/nosotros')) . '" class="hover:text-primary transition-colors">' . __t('Nosotros', 'About Us', 'Sobre Nós') . '</a></li>
                                 <li><a href="' . esc_url(home_url('/departamentos')) . '" class="hover:text-primary transition-colors">' . __t('Departamentos', 'Departments', 'Departamentos') . '</a></li>
                                 <li><a href="' . esc_url(home_url('/iglesias-afiliadas')) . '" class="hover:text-primary transition-colors">' . __t('Iglesias Afiliadas', 'Affiliated Churches', 'Igrejas Afiliadas') . '</a></li>
+                                <li><a href="' . esc_url(home_url('/efma')) . '" class="text-primary font-semibold hover:text-yellow-300 transition-colors">' . __t('Academia Online EFMA', 'EFMA Online Academy', 'Academia Online EFMA') . '</a></li>
                             </ul>';
                         }
                         ?>

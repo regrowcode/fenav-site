@@ -10,6 +10,9 @@ require_once __DIR__ . '/inc/translations.php';
 // Cargar modelos de afiliación y beneficios/requisitos/pagos
 require_once __DIR__ . '/inc/modelos-afiliacion.php';
 
+// Cargar integración de la Academia Online EFMA (rutas SPA y assets Vite/React)
+require_once __DIR__ . '/inc/efma-setup.php';
+
 function tailpress(): TailPress\Framework\Theme
 {
     return TailPress\Framework\Theme::instance()
@@ -63,6 +66,8 @@ add_filter('wp_nav_menu_objects', function($items, $args) {
             'prensa' => ['en' => 'Press', 'pt' => 'Imprensa'],
             'eventos' => ['en' => 'Events', 'pt' => 'Eventos'],
             'contacto' => ['en' => 'Contact', 'pt' => 'Contato'],
+            'efma' => ['en' => 'EFMA Academy', 'pt' => 'Academia EFMA'],
+            'academia efma' => ['en' => 'EFMA Academy', 'pt' => 'Academia EFMA'],
         ];
 
         $lang = fenav_get_current_lang();
