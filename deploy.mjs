@@ -13,6 +13,8 @@ const filesToUpload = [
     'home.php',
     'page-departamentos.php',
     'page-efma.php',
+    'efma-manifest.json',
+    'efma-sw.js',
     'page-iglesias-afiliadas.php',
     'page-nosotros.php',
     '404.php',

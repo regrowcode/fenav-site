@@ -1,0 +1,20 @@
+{
+  "name": "EFMA — Academia Ministerial FENAV",
+  "short_name": "EFMA Campus",
+  "description": "Academia online de formación ministerial, apostólica y profética para iglesias de Venezuela y Latinoamérica.",
+  "start_url": "/efma/",
+  "scope": "/efma/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#D4AF37",
+  "orientation": "portrait-primary",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/wp-content/themes/tailpress/images/logo-fenav-preview.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

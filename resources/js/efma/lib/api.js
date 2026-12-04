@@ -1,5 +1,7 @@
 import { supabase, isSupabaseConfigured } from './supabase';
 import { FALLBACK_SCHOOLS, FALLBACK_COURSES } from './curriculumFallback';
+import { FALLBACK_QUIZZES_BY_SLUG, buildDefaultModuleQuiz } from './quizFallback';
+import { saveCatalogOffline, loadCatalogOffline } from './offlineCache';
 
 const DEMO_KEYS = {
     progress: 'efma_demo_progress',
@@ -78,11 +80,14 @@ export async function fetchCatalog() {
     ]);
 
     if (schoolsRes.error || coursesRes.error || lessonsRes.error) {
-        console.warn('EFMA: Usando catálogo de respaldo por error al consultar Supabase.', {
-            schoolsError: schoolsRes.error,
-            coursesError: coursesRes.error,
-            lessonsError: lessonsRes.error,
-        });
+        const offline = loadCatalogOffline();
+        if (offline?.schools?.length && offline?.courses?.length) {
+            return {
+                schools: offline.schools,
+                courses: offline.courses,
+                source: 'offline-cache',
+            };
+        }
         return {
             schools: FALLBACK_SCHOOLS,
             courses: FALLBACK_COURSES,
@@ -103,9 +108,13 @@ export async function fetchCatalog() {
         lessons: lessonsByCourse[course.id] || [],
     }));
 
+    const finalSchools = schoolsRes.data && schoolsRes.data.length > 0 ? schoolsRes.data : FALLBACK_SCHOOLS;
+    const finalCourses = courses.length > 0 ? courses : FALLBACK_COURSES;
+    saveCatalogOffline(finalSchools, finalCourses);
+
     return {
-        schools: schoolsRes.data && schoolsRes.data.length > 0 ? schoolsRes.data : FALLBACK_SCHOOLS,
-        courses: courses.length > 0 ? courses : FALLBACK_COURSES,
+        schools: finalSchools,
+        courses: finalCourses,
         source: 'supabase',
     };
 }
@@ -843,6 +852,101 @@ export async function verifyCertificateCode(code) {
         .eq('verification_code', clean)
         .maybeSingle();
 
+    if (error) return null;
+    return data;
+}
+
+// ============================================================================
+// FASE 3: EXÁMENES / QUIZZES POR MÓDULO Y ANALÍTICAS DE IMPACTO
+// ============================================================================
+
+export async function fetchCourseQuiz(course) {
+    if (!course) return null;
+    const fallback = FALLBACK_QUIZZES_BY_SLUG[course.slug] || buildDefaultModuleQuiz(course);
+
+    if (!isSupabaseConfigured) {
+        return { id: `quiz-${course.id}`, course_id: course.id, ...fallback };
+    }
+
+    const { data, error } = await supabase
+        .from('course_quizzes')
+        .select('*')
+        .eq('course_id', course.id)
+        .eq('is_published', true)
+        .maybeSingle();
+
+    if (error || !data || !Array.isArray(data.questions) || data.questions.length === 0) {
+        return { id: `quiz-${course.id}`, course_id: course.id, ...fallback };
+    }
+    return data;
+}
+
+export async function submitQuizAttempt({ course, score, passed, answers, user, profile }) {
+    if (!isSupabaseConfigured) {
+        let cert = null;
+        if (passed && user && course) {
+            const list = readLocal(DEMO_KEYS.certificates, []);
+            cert = list.find((c) => c.user_id === user.id && c.course_id === course.id);
+            if (!cert) {
+                cert = {
+                    id: `cert-${Date.now()}`,
+                    user_id: user.id,
+                    school_id: course.school_id,
+                    course_id: course.id,
+                    recipient_name: profile?.full_name || user.email || 'Estudiante EFMA',
+                    title: course.title,
+                    certification_level:
+                        course.level === 'avanzado'
+                            ? 'Nivel 3: Formación Ministerial Avanzada'
+                            : course.level === 'intermedio'
+                            ? 'Nivel 2: Formación Ministerial Intermedia'
+                            : 'Nivel 1: Formación Básica Aprobada',
+                    verification_code: `EFMA-${new Date().getFullYear()}-${Math.random().toString(36).substring(2, 7).toUpperCase()}`,
+                    issued_at: new Date().toISOString(),
+                };
+                writeLocal(DEMO_KEYS.certificates, [cert, ...list]);
+            }
+        }
+        return { passed, score, certificate: cert };
+    }
+
+    const { data, error } = await supabase.rpc('submit_quiz_attempt', {
+        p_course_id: course.id,
+        p_score: score,
+        p_passed: passed,
+        p_answers: answers,
+    });
+    if (error) throw error;
+    return data;
+}
+
+export async function fetchImpactAnalytics() {
+    if (!isSupabaseConfigured) {
+        const apps = readLocal(DEMO_KEYS.applications, []);
+        const certs = readLocal(DEMO_KEYS.certificates, []);
+        const churches = readLocal(DEMO_KEYS.churches, DEFAULT_DEMO_CHURCHES);
+        return {
+            total_students: 24,
+            total_churches: churches.length,
+            completed_lessons: 68,
+            passed_quizzes: Math.max(4, certs.length),
+            total_certificates: certs.length,
+            pending_applications: apps.filter((a) => ['pending', 'references_check', 'interview'].includes(a.status)).length,
+            by_country: [
+                { country: 'Venezuela', total: 16 },
+                { country: 'Colombia', total: 4 },
+                { country: 'Perú', total: 2 },
+                { country: 'Ecuador', total: 2 },
+            ],
+            top_courses: [
+                { title: 'Fundamentos del Ministerio y Liderazgo de Servicio', completions: 28 },
+                { title: 'Protocolos de Alineación entre Apóstoles y Profetas', completions: 19 },
+                { title: 'Módulo 1: Identidad Apostólica y Fundamentos Bíblicos', completions: 14 },
+            ],
+        };
+    }
+
+    const { data, error } = await supabase.rpc('get_efma_impact_analytics');
     if (error) return null;
     return data;
 }

@@ -17,6 +17,7 @@ import CertificateVerifyPage from './pages/CertificateVerifyPage';
 import ChurchPortalPage from './pages/ChurchPortalPage';
 import PracticalWorkPage from './pages/PracticalWorkPage';
 import ContributionsPage from './pages/ContributionsPage';
+import QuizPage from './pages/QuizPage';
 
 export default function App() {
     const [schools, setSchools] = useState(FALLBACK_SCHOOLS);
@@ -49,6 +50,14 @@ export default function App() {
                         <Route
                             path="/aula/:courseSlug/:lessonSlug"
                             element={<ClassroomPage schools={schools} courses={courses} />}
+                        />
+                        <Route
+                            path="/examen/:courseSlug"
+                            element={
+                                <ProtectedRoute>
+                                    <QuizPage schools={schools} courses={courses} />
+                                </ProtectedRoute>
+                            }
                         />
                         <Route path="/login" element={<AuthPage mode="login" />} />
                         <Route path="/registro" element={<AuthPage mode="register" />} />

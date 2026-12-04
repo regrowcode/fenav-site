@@ -11,6 +11,9 @@ import {
     ClipboardCheck,
     HeartHandshake,
     Award,
+    BarChart3,
+    Globe2,
+    BookOpen,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -24,6 +27,7 @@ import {
     fetchAllCertificates,
     fetchAllProfilesForAdmin,
     issueCertificate,
+    fetchImpactAnalytics,
 } from '../lib/api';
 import { APPLICATION_STATUS_META, CHARACTER_AREAS } from '../lib/i18n';
 
@@ -69,6 +73,7 @@ export default function MentorAdminPage({ schools, courses, onCatalogUpdated }) 
     });
     const [issuingCert, setIssuingCert] = useState(false);
     const [certCreated, setCertCreated] = useState(null);
+    const [analytics, setAnalytics] = useState(null);
 
     useEffect(() => {
         fetchAllApplications().then((data) => {
@@ -81,6 +86,7 @@ export default function MentorAdminPage({ schools, courses, onCatalogUpdated }) 
         fetchAllSubmissions().then(setSubmissions);
         fetchAllPayments().then(setPayments);
         fetchAllCertificates().then(setCertificates);
+        fetchImpactAnalytics().then(setAnalytics);
         fetchAllProfilesForAdmin().then((profs) => {
             setProfiles(profs);
             if (profs.length > 0) {
@@ -201,6 +207,7 @@ export default function MentorAdminPage({ schools, courses, onCatalogUpdated }) 
 
                 <div className="flex flex-wrap gap-1.5 bg-zinc-950 p-1.5 rounded-2xl border border-zinc-800">
                     {[
+                        { id: 'analytics', label: 'Impacto LATAM', icon: BarChart3 },
                         { id: 'applications', label: `Postulaciones (${applications.length})`, icon: Users },
                         { id: 'submissions', label: `Prácticas (${submissions.length})`, icon: ClipboardCheck },
                         { id: 'payments', label: `Aportes (${payments.length})`, icon: HeartHandshake },
@@ -223,6 +230,98 @@ export default function MentorAdminPage({ schools, courses, onCatalogUpdated }) 
                     ))}
                 </div>
             </div>
+
+            {/* TAB 0: ANALÍTICAS DE IMPACTO LONGITUDINAL (FASE 3) */}
+            {tab === 'analytics' && (
+                <div className="space-y-6">
+                    {!analytics ? (
+                        <div className="bg-zinc-950 border border-zinc-800 rounded-3xl p-10 text-center text-sm text-zinc-400">
+                            Ejecuta <code className="text-primary">003_efma_fase3.sql</code> en Supabase para activar las métricas de impacto en tiempo real.
+                        </div>
+                    ) : (
+                        <>
+                            {/* KPIs Ejecutivos */}
+                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                                {[
+                                    { label: 'Estudiantes', val: analytics.total_students, sub: 'Registrados' },
+                                    { label: 'Iglesias', val: analytics.total_churches, sub: 'Activas en red' },
+                                    { label: 'Clases Vistas', val: analytics.completed_lessons, sub: 'Completadas' },
+                                    { label: 'Exámenes', val: analytics.passed_quizzes, sub: 'Aprobados' },
+                                    { label: 'Certificados', val: analytics.total_certificates, sub: 'Con código QR' },
+                                    { label: 'Por Evaluar', val: analytics.pending_applications, sub: 'Postulaciones' },
+                                ].map((kpi) => (
+                                    <div
+                                        key={kpi.label}
+                                        className="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 space-y-1"
+                                    >
+                                        <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                                            {kpi.label}
+                                        </p>
+                                        <p className="text-2xl font-extrabold text-primary">{kpi.val}</p>
+                                        <p className="text-[11px] text-zinc-500">{kpi.sub}</p>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                {/* Alcance por Países */}
+                                <div className="bg-zinc-950 border border-zinc-800 rounded-3xl p-6 space-y-4">
+                                    <h3 className="text-base font-extrabold text-white flex items-center gap-2">
+                                        <Globe2 className="w-4 h-4 text-primary" />
+                                        Alcance por País (Venezuela & LATAM)
+                                    </h3>
+                                    <div className="space-y-3">
+                                        {(analytics.by_country || []).map((row) => {
+                                            const maxVal = Math.max(
+                                                1,
+                                                ...(analytics.by_country || []).map((x) => x.total)
+                                            );
+                                            const pct = Math.round((row.total / maxVal) * 100);
+                                            return (
+                                                <div key={row.country} className="space-y-1">
+                                                    <div className="flex justify-between text-xs">
+                                                        <span className="font-bold text-white">{row.country}</span>
+                                                        <span className="text-primary font-extrabold">{row.total}</span>
+                                                    </div>
+                                                    <div className="h-2 rounded-full bg-zinc-900 overflow-hidden">
+                                                        <div
+                                                            className="h-full bg-gradient-to-r from-primary to-yellow-400 rounded-full"
+                                                            style={{ width: `${pct}%` }}
+                                                        />
+                                                    </div>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+
+                                {/* Top Módulos Cursados */}
+                                <div className="bg-zinc-950 border border-zinc-800 rounded-3xl p-6 space-y-4">
+                                    <h3 className="text-base font-extrabold text-white flex items-center gap-2">
+                                        <BookOpen className="w-4 h-4 text-primary" />
+                                        Módulos con Mayor Actividad
+                                    </h3>
+                                    <div className="space-y-3">
+                                        {(analytics.top_courses || []).map((c, idx) => (
+                                            <div
+                                                key={idx}
+                                                className="p-3.5 rounded-2xl bg-zinc-900/70 border border-zinc-800 flex items-center justify-between gap-3"
+                                            >
+                                                <span className="text-xs font-bold text-white truncate">
+                                                    {idx + 1}. {c.title}
+                                                </span>
+                                                <span className="px-2.5 py-1 rounded-full bg-primary/15 text-primary font-extrabold text-[11px] shrink-0">
+                                                    {c.completions} clases
+                                                </span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </>
+                    )}
+                </div>
+            )}
 
             {/* TAB 1: POSTULACIONES */}
             {tab === 'applications' && (

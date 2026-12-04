@@ -13,6 +13,7 @@ import {
     ChevronRight,
     FileCheck2,
     Save,
+    Award,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import VideoPlayer from '../components/VideoPlayer';
@@ -213,7 +214,7 @@ export default function ClassroomPage({ schools, courses }) {
                                     {isCompleted ? 'Completada' : 'Marcar completada'}
                                 </button>
 
-                                {nextLesson && (
+                                {nextLesson ? (
                                     <button
                                         type="button"
                                         disabled={toggling}
@@ -223,6 +224,14 @@ export default function ClassroomPage({ schools, courses }) {
                                         <span>Siguiente</span>
                                         <ChevronRight className="w-4 h-4" />
                                     </button>
+                                ) : (
+                                    <Link
+                                        to={`/examen/${course.slug}`}
+                                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary to-yellow-500 text-dark font-extrabold text-xs uppercase tracking-wider no-underline hover:brightness-110 transition-all"
+                                    >
+                                        <Award className="w-4 h-4" />
+                                        <span>Examen Final</span>
+                                    </Link>
                                 )}
                             </div>
                         )}

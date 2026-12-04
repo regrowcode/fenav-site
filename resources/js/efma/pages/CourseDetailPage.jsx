@@ -136,14 +136,23 @@ export default function CourseDetailPage({ schools, courses }) {
                             )}
 
                             {unlocked ? (
-                                <button
-                                    type="button"
-                                    onClick={handleStartCourse}
-                                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-gradient-to-r from-primary via-yellow-500 to-primary text-dark font-extrabold uppercase text-xs tracking-wider shadow-lg shadow-primary/25 hover:scale-[1.02] transition-all cursor-pointer"
-                                >
-                                    <Play className="w-4 h-4 fill-current" />
-                                    {completedCount > 0 ? 'Continuar Módulo' : 'Comenzar Módulo Ahora'}
-                                </button>
+                                <>
+                                    <button
+                                        type="button"
+                                        onClick={handleStartCourse}
+                                        className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-gradient-to-r from-primary via-yellow-500 to-primary text-dark font-extrabold uppercase text-xs tracking-wider shadow-lg shadow-primary/25 hover:scale-[1.02] transition-all cursor-pointer"
+                                    >
+                                        <Play className="w-4 h-4 fill-current" />
+                                        {completedCount > 0 ? 'Continuar Módulo' : 'Comenzar Módulo Ahora'}
+                                    </button>
+                                    <Link
+                                        to={`/examen/${course.slug}`}
+                                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-primary/50 text-primary hover:bg-primary hover:text-dark font-bold text-xs uppercase tracking-wider transition-all no-underline"
+                                    >
+                                        <Award className="w-4 h-4" />
+                                        Presentar Examen y Certificar
+                                    </Link>
+                                </>
                             ) : (
                                 <>
                                     <Link

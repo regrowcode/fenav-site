@@ -84,6 +84,20 @@ add_filter('pre_get_document_title', function (string $title): string {
 }, 20);
 
 /**
+ * Meta tags PWA (Manifest, icono y color de tema) únicamente en /efma/*
+ */
+add_action('wp_head', function (): void {
+    if (!fenav_is_efma_request()) {
+        return;
+    }
+    $theme_uri = get_template_directory_uri();
+    echo '<link rel="manifest" href="' . esc_url($theme_uri . '/efma-manifest.json') . '">' . "\n";
+    echo '<meta name="theme-color" content="#D4AF37">' . "\n";
+    echo '<meta name="apple-mobile-web-app-capable" content="yes">' . "\n";
+    echo '<meta name="apple-mobile-web-app-title" content="EFMA Campus">' . "\n";
+}, 5);
+
+/**
  * Encolar el bundle React de EFMA únicamente en las páginas de la academia
  */
 add_action('wp_enqueue_scripts', function (): void {
